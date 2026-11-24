@@ -1,40 +1,46 @@
 import { Routes } from '@angular/router';
 
-// loadComponent = lazy loading, each page is only downloaded when first visited
-// 'new' routes are listed before ':id' so "new" is not treated as an id
 export const routes: Routes = [
   { path: '', redirectTo: 'albums', pathMatch: 'full' },
   {
-    path: '',
-    title: 'Albums'
+    path: 'albums',
+    title: 'Albums',
+    loadComponent: () => import('./features/albums/pages/album-list/album-list').then((m) => m.AlbumList),
   },
   {
     path: 'albums/new',
-    title: 'New album'
+    title: 'New album',
+    loadComponent: () => import('./features/albums/pages/album-form/album-form').then((m) => m.AlbumForm),
   },
   {
-    path: '',
-    title: 'Album details'
+    path: 'albums/:id',
+    title: 'Album details',
+    loadComponent: () => import('./features/albums/pages/album-details/album-details').then((m) => m.AlbumDetails),
   },
   {
-    path: '',
-    title: 'Edit album'
+    path: 'albums/:id/edit',
+    title: 'Edit album',
+    loadComponent: () => import('./features/albums/pages/album-form/album-form').then((m) => m.AlbumForm),
   },
   {
-    path: '',
-    title: 'Artists'
+    path: 'artists',
+    title: 'Artists',
+    loadComponent: () => import('./features/artists/pages/artist-list/artist-list').then((m) => m.ArtistList),
   },
   {
-    path: '',
-    title: 'New artist'
+    path: 'artists/new',
+    title: 'New artist',
+    loadComponent: () => import('./features/artists/pages/artist-form/artist-form').then((m) => m.ArtistForm),
   },
   {
-    path: '',
-    title: 'Artist details'
+    path: 'artists/:id',
+    title: 'Artist details',
+    loadComponent: () => import('./features/artists/pages/artist-details/artist-details').then((m) => m.ArtistDetails),
   },
   {
-    path: '',
-    title: 'Edit artist'
+    path: 'artists/:id/edit',
+    title: 'Edit artist',
+    loadComponent: () => import('./features/artists/pages/artist-form/artist-form').then((m) => m.ArtistForm),
   },
   { path: '**', redirectTo: 'albums' },
 ];
