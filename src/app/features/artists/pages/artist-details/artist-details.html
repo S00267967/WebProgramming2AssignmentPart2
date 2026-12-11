@@ -14,8 +14,10 @@
   }
 
   <div class="actions">
-    <a class="btn primary" [routerLink]="['/artists', s.data._id, 'edit']">Edit</a>
-    <button class="btn" type="button" (click)="deleteArtist(s.data)" [disabled]="deleting()">Delete</button>
+    @if (auth.isAuthenticated()) {
+      <a class="btn primary" [routerLink]="['/artists', s.data._id, 'edit']">Edit</a>
+      <button class="btn" type="button" (click)="deleteArtist(s.data)" [disabled]="deleting()">Delete</button>
+    }
     <a class="btn" routerLink="/artists">Back</a>
   </div>
   @if (deleteError(); as message) {

@@ -1,6 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 import { switchMap } from 'rxjs';
 import { ArtistService } from '../../services/artist.service';
 import { Artist } from '../../models/artist.model';
@@ -15,6 +16,7 @@ import { LoadState, withLoadState } from '../../../../shared/load-state';
 export class ArtistDetails {
   private readonly artistService = inject(ArtistService);
   private readonly router = inject(Router);
+  protected readonly auth = inject(AuthCustomService);
 
   // bound from the route (:id) by withComponentInputBinding()
   readonly id = input.required<string>();
@@ -45,3 +47,4 @@ export class ArtistDetails {
     });
   }
 }
+

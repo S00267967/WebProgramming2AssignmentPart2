@@ -9,6 +9,13 @@
   <nav aria-label="Main navigation">
     <a matButton routerLink="/albums" routerLinkActive="active" ariaCurrentWhenActive="page">Albums</a>
     <a matButton routerLink="/artists" routerLinkActive="active" ariaCurrentWhenActive="page">Artists</a>
+    @if (auth.isAuthenticated()) {
+      <span class="user-name">{{ auth.currentUser()?.name }}</span>
+      <button matButton type="button" (click)="auth.logout()">Log out</button>
+    } @else {
+      <a matButton routerLink="/login" routerLinkActive="active" ariaCurrentWhenActive="page">Log in</a>
+      <a matButton routerLink="/register" routerLinkActive="active" ariaCurrentWhenActive="page">Register</a>
+    }
   </nav>
 </header>
 

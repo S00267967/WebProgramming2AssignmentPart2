@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { ArtistForm } from './artist-form';
+import { describe, expect, it } from 'vitest';
 
 describe('ArtistForm validation', () => {
   it('requires a name and rejects a year before 1900', async () => {

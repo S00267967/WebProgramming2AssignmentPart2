@@ -1,6 +1,8 @@
 <div class="page-header">
   <h1>Albums</h1>
-  <a class="btn primary" routerLink="/albums/new">Add album</a>
+  @if (auth.isAuthenticated()) {
+    <a class="btn primary" routerLink="/albums/new">Add album</a>
+  }
 </div>
 
 <form [formGroup]="filters" class="filters" role="search" aria-label="Filter albums">

@@ -13,15 +13,25 @@ export function friendlyMessage(error: HttpErrorResponse): string {
       return 'You are not allowed to do that.';
     case 404:
       return 'The item you asked for could not be found.';
+    case 409:
+      return 'That already exists. Try a different value.';
+    case 429:
+      return 'Too many attempts. Please wait a moment and try again.';
     default:
       return 'Something went wrong on the server. Please try again later.';
   }
 }
+
 export const errorInterceptor: HttpInterceptorFn = (req, next) =>
-    next(req).pipe(
-      catchError((error: HttpErrorResponse) => {
-        console.error(`HTTP ${error.status} ${req.method} ${req.url}`, error);
-        return throwError(() => new Error(friendlyMessage(error)));
-      }),
-    );
-  
+  next(req).pipe(
+    catchError((error: HttpErrorResponse) => {
+      console.error(`HTTP ${error.status} ${req.method} ${req.url}`, error);
+      let message = friendlyMessage(error);
+      if (error.status === 401 && req.url.endsWith('/auth/login')) {
+        message = 'Incorrect email or password.';
+      } else if (error.status === 409 && req.url.endsWith('/auth/register')) {
+        message = 'An account with that email already exists.';
+      }
+      return throwError(() => new Error(message));
+    }),
+  );

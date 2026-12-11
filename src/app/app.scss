@@ -23,6 +23,16 @@ nav a.active {
   background: var(--mat-sys-secondary-container);
 }
 
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.user-name {
+  padding: 0 0.5rem;
+}
+
 // on phones hide the brand text so both nav buttons still fit
 @media (max-width: 480px) {
   .brand-text {
