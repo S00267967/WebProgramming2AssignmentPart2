@@ -91,3 +91,174 @@ a {
   --mat-snack-bar-supporting-text-color: var(--mat-sys-on-error);
   --mat-snack-bar-button-color: var(--mat-sys-on-error);
 }
+
+
+/* ---------- Page basics ---------- */
+h1 {
+  font: var(--mat-sys-headline-medium);
+  margin: 0.5rem 0 1rem;
+}
+
+h2 {
+  font: var(--mat-sys-title-large);
+  margin: 1.5rem 0 0.5rem;
+}
+
+p {
+  margin: 0.4rem 0;
+}
+
+.status {
+  color: var(--mat-sys-on-surface-variant);
+  font-style: italic;
+}
+
+.subtitle {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-title-medium);
+}
+
+/* ---------- Cards (album and artist lists) ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  background: var(--mat-sys-surface-container-low);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 1rem;
+  box-shadow: var(--mat-sys-level1);
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    box-shadow: var(--mat-sys-level3);
+    transform: translateY(-2px);
+  }
+
+  h2 {
+    margin: 0 0 0.25rem;
+  }
+
+  .actions {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+}
+
+/* ---------- Buttons (links and buttons that use class="btn") ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-primary);
+  background: transparent;
+  border: 1px solid var(--mat-sys-outline);
+  border-radius: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--mat-sys-primary) 10%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+
+  &.primary {
+    color: var(--mat-sys-on-primary);
+    background: var(--mat-sys-primary);
+    border-color: var(--mat-sys-primary);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--mat-sys-primary) 88%, black);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* ---------- Plain forms (album and artist forms) ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+
+  label {
+    font: var(--mat-sys-label-large);
+  }
+
+  input,
+  select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    font: var(--mat-sys-body-large);
+    color: inherit;
+    background: var(--mat-sys-surface);
+    border: 1px solid var(--mat-sys-outline);
+    border-radius: 0.5rem;
+
+    &:focus {
+      outline: 2px solid var(--mat-sys-primary);
+      outline-offset: 0;
+      border-color: var(--mat-sys-primary);
+    }
+
+    &.invalid {
+      border-color: var(--mat-sys-error);
+      outline-color: var(--mat-sys-error);
+    }
+  }
+}
+
+.hint {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}
+
+.field-error {
+  margin: 0;
+  color: var(--mat-sys-error);
+  font: var(--mat-sys-body-small);
+}
+
+.error[role='alert'] {
+  padding: 0.5rem 0.75rem;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  border-radius: 0.5rem;
+}
+
+/* Filters on the album list sit side by side and wrap on small screens */
+.filters .field {
+  min-width: 12rem;
+  margin-bottom: 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .page {
+    padding: 0.75rem;
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .filters .field {
+    flex: 1 1 100%;
+  }
+}

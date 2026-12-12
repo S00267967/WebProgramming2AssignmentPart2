@@ -1,4 +1,9 @@
 .toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  box-shadow: var(--mat-sys-level2);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -36,6 +41,14 @@ nav {
 // on phones hide the brand text so both nav buttons still fit
 @media (max-width: 480px) {
   .brand-text {
+    display: none;
+  }
+
+  .toolbar {
+    padding: 0.5rem;
+  }
+
+  .user-name {
     display: none;
   }
 }
